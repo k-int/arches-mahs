@@ -365,6 +365,40 @@
 
         {% endif %}
 
+        {% if resource_data|has_key:"Information Carrier 2" %}
+        <section class="keeptogether">
+            <div class="h1-container">
+                <h1>{{ resource.displayname }}</h1>
+                <h1>Images and files</h1>
+            </div>
+            {% for item in resource_data|val_from_key:"Information Carrier 2" %}
+                {% with format_type=item|val_from_key:"Information Carrier Format Type"|val_from_key:"@display_value" %}
+                    {% if format_type %}
+                        <h4>Format Type</h4>
+                        <p class="content">{{ format_type }}</p>
+                    {% endif %}
+                {% endwith %}
+                {% with caption=item|val_from_key:"Caption"|val_from_key:"@display_value" %}
+                    {% if caption %}
+                        <h4>Caption</h4>
+                        <p class="content">{{ caption }}</p>
+                    {% endif %}
+                {% endwith %}
+                {% for file in item|val_from_key:"Information Carrier"|val_from_key:"file_details" %}
+                    <div class="keeptogether">
+                        {% with url=file|val_from_key:"url" file_type=file|val_from_key:"type" file_name=file|val_from_key:"name" %}
+                            <h4>{{ file_name }}</h4>
+                            <a class="content" href="https://arches.maritimeasiaheritage.cseas.kyoto-u.ac.jp{{ url }}">{{ file_name }}</a>
+                            {% if file_type == "image/jpeg" or file_type == "image/png" or file_type == "image/gif" or file_type == "image/webp" or file_type == "image/bmp" %}
+                                <img src="https://arches.maritimeasiaheritage.cseas.kyoto-u.ac.jp{{ url }}" alt="{{ file_name }}">
+                            {% endif %}
+                        {% endwith %}
+                    </div>
+                {% endfor %}
+            {% endfor %}
+        </section>
+        {% endif %}
+
         {# --- ResourceID section --- #}
         <section class="keeptogether">
             <div class="h1-container">
