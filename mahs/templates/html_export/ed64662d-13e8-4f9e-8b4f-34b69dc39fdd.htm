@@ -239,6 +239,19 @@
                         {% endif %}
                     {% endwith %}
 
+                    {% with i_collections=i_event|val_from_key:"Interview Collection"|val_from_key:"instance_details" %}
+                        {% if i_collections %}
+                            <div class="data-table">
+                                <div>Interview Collection</div>
+                                <div>
+                                    {% for link in i_collections %}
+                                        <a href="https://arches.maritimeasiaheritage.cseas.kyoto-u.ac.jp/resource/{{ link|val_from_key:'resourceId' }}">{{ link|val_from_key:'display_value' }}</a>{% if not forloop.last %}, {% endif %}
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        {% endif %}
+                    {% endwith %}
+
                     {% with i_place=i_event|val_from_key:"Place of Interview"|val_from_key:"@display_value" %}
                         {% if i_place %}
                             <div class="data-table">
@@ -408,22 +421,72 @@
         </section> 
 
         {# --- Related Resources section --- #}
-        {% if resource_data|has_key:"Related Resources" and resource_data|val_from_key:"Related Resources"|val_from_key:"@display_value" %}
+        {% if resource_data|has_key:"Related Site" or resource_data|has_key:"Related Object" or resource_data|has_key:"Related Feature" or resource_data|has_key:"Related Digital Asset" or resource_data|has_key:"Related Collection" or resource_data|has_key:"Related Oral History" %}
             <section class="keeptogether">
                 <div class="h1-container">
                     <h1>Related Resources</h1>
                 </div>
-                <ul>
-                    {% for linked_resource in resource_data|val_from_key:"Related Resources"|val_from_key:"instance_details" %}
-                        <li>
-                        <h4>{{ linked_resource|val_from_key:"display_value" }}</h4>
-                            <a class="content" href="https://arches.maritimeasiaheritage.cseas.kyoto-u.ac.jp/resource/{{ linked_resource|val_from_key:'resourceId' }}">
-                                {{ linked_resource|val_from_key:'display_value' }}
-                            </a>
-                        </li>
-                    {% endfor %}
-                </ul>
-            </section> 
+                {% with related_sites=resource_data|val_from_key:"Related Site"|val_from_key:"instance_details" %}
+                    {% if related_sites %}
+                        <h3>Related Sites</h3>
+                        <ul>
+                            {% for linked_resource in related_sites %}
+                                <li><a class="content" href="https://arches.maritimeasiaheritage.cseas.kyoto-u.ac.jp/resource/{{ linked_resource|val_from_key:'resourceId' }}">{{ linked_resource|val_from_key:'display_value' }}</a></li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                {% endwith %}
+                {% with related_objects=resource_data|val_from_key:"Related Object"|val_from_key:"instance_details" %}
+                    {% if related_objects %}
+                        <h3>Related Objects</h3>
+                        <ul>
+                            {% for linked_resource in related_objects %}
+                                <li><a class="content" href="https://arches.maritimeasiaheritage.cseas.kyoto-u.ac.jp/resource/{{ linked_resource|val_from_key:'resourceId' }}">{{ linked_resource|val_from_key:'display_value' }}</a></li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                {% endwith %}
+                {% with related_features=resource_data|val_from_key:"Related Feature"|val_from_key:"instance_details" %}
+                    {% if related_features %}
+                        <h3>Related Features</h3>
+                        <ul>
+                            {% for linked_resource in related_features %}
+                                <li><a class="content" href="https://arches.maritimeasiaheritage.cseas.kyoto-u.ac.jp/resource/{{ linked_resource|val_from_key:'resourceId' }}">{{ linked_resource|val_from_key:'display_value' }}</a></li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                {% endwith %}
+                {% with related_digital_assets=resource_data|val_from_key:"Related Digital Asset"|val_from_key:"instance_details" %}
+                    {% if related_digital_assets %}
+                        <h3>Related Digital Assets</h3>
+                        <ul>
+                            {% for linked_resource in related_digital_assets %}
+                                <li><a class="content" href="https://arches.maritimeasiaheritage.cseas.kyoto-u.ac.jp/resource/{{ linked_resource|val_from_key:'resourceId' }}">{{ linked_resource|val_from_key:'display_value' }}</a></li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                {% endwith %}
+                {% with related_collections=resource_data|val_from_key:"Related Collection"|val_from_key:"instance_details" %}
+                    {% if related_collections %}
+                        <h3>Related Collections</h3>
+                        <ul>
+                            {% for linked_resource in related_collections %}
+                                <li><a class="content" href="https://arches.maritimeasiaheritage.cseas.kyoto-u.ac.jp/resource/{{ linked_resource|val_from_key:'resourceId' }}">{{ linked_resource|val_from_key:'display_value' }}</a></li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                {% endwith %}
+                {% with related_oral_histories=resource_data|val_from_key:"Related Oral History"|val_from_key:"instance_details" %}
+                    {% if related_oral_histories %}
+                        <h3>Related Oral Histories</h3>
+                        <ul>
+                            {% for linked_resource in related_oral_histories %}
+                                <li><a class="content" href="https://arches.maritimeasiaheritage.cseas.kyoto-u.ac.jp/resource/{{ linked_resource|val_from_key:'resourceId' }}">{{ linked_resource|val_from_key:'display_value' }}</a></li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                {% endwith %}
+            </section>
         {% endif %}
 
         </main>
