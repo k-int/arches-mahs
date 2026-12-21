@@ -401,7 +401,6 @@
                     <div class="keeptogether">
                         {% with url=file|val_from_key:"url" file_type=file|val_from_key:"type" file_name=file|val_from_key:"name" %}
                             <h4>{{ file_name }}</h4>
-                            <a class="content" href="https://arches.maritimeasiaheritage.cseas.kyoto-u.ac.jp{{ url }}">{{ file_name }}</a>
                             {% if file_type == "image/jpeg" or file_type == "image/png" or file_type == "image/gif" or file_type == "image/webp" or file_type == "image/bmp" %}
                                 <img src="https://arches.maritimeasiaheritage.cseas.kyoto-u.ac.jp{{ url }}" alt="{{ file_name }}">
                             {% endif %}
